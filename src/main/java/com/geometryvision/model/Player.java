@@ -42,6 +42,14 @@ public class Player {
         rotation += onGround ? 0 : 5;
     }
 
+    public void reset() {
+        x = 100;
+        y = GROUND_Y;
+        velocityY = 0;
+        onGround = true;
+        rotation = 0;
+    }
+
     public double getX() { return x; }
     public double getY() { return y; }
     public double getRotation() { return rotation; }
