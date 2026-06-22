@@ -28,15 +28,17 @@ public class Player {
         }
     }
 
-    public void update() {
+    public void update(double currentGroundY) {
         velocityY += GRAVITY;
         y += velocityY;
 
-        if (y >= GROUND_Y) {
-            y = GROUND_Y;
+        if (y >= currentGroundY) {
+            y = currentGroundY;
             velocityY = 0;
             onGround = true;
             rotation = Math.round(rotation / 90.0) * 90;
+        } else if (y < currentGroundY && onGround) {
+            onGround = false;
         }
 
         rotation += onGround ? 0 : 5;
