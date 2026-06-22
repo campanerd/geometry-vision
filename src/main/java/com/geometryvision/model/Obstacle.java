@@ -7,10 +7,18 @@ public class Obstacle {
 
     private double x;
     private double y;
+    private final ObstacleType type;
+    private final double height;
 
-    public Obstacle(double x) {
+    public Obstacle(double x, ObstacleType type) {
         this.x = x;
-        this.y = GROUND_Y;
+        this.type = type;
+
+        switch (type) {
+            case DOUBLE -> { this.height = SIZE * 2; this.y = GROUND_Y - SIZE; }
+            case SPIKE  -> { this.height = SIZE;     this.y = GROUND_Y; }
+            default     -> { this.height = SIZE;     this.y = GROUND_Y; }
+        }
     }
 
     public void update(double speed) {
@@ -22,12 +30,15 @@ public class Obstacle {
     }
 
     public boolean collidesWith(Player player) {
-        return x < player.getX() + Player.SIZE - 4
-            && x + SIZE > player.getX() + 4
-            && y < player.getY() + Player.SIZE - 4
-            && y + SIZE > player.getY() + 4;
+        double hitboxInset = type == ObstacleType.SPIKE ? 8 : 4;
+        return x < player.getX() + Player.SIZE - hitboxInset
+            && x + SIZE > player.getX() + hitboxInset
+            && y < player.getY() + Player.SIZE - hitboxInset
+            && y + height > player.getY() + hitboxInset;
     }
 
     public double getX() { return x; }
     public double getY() { return y; }
+    public double getHeight() { return height; }
+    public ObstacleType getType() { return type; }
 }

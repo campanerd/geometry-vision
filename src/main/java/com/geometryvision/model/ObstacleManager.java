@@ -2,6 +2,7 @@ package com.geometryvision.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class ObstacleManager {
 
@@ -10,6 +11,7 @@ public class ObstacleManager {
 
     private final List<Obstacle> obstacles = new ArrayList<>();
     private final List<Double> beatTimestamps;
+    private final Random random = new Random();
     private int nextBeatIndex;
     private boolean beatJustOccurred;
 
@@ -28,7 +30,7 @@ public class ObstacleManager {
         beatJustOccurred = false;
         while (nextBeatIndex < beatTimestamps.size()
                 && currentTimeMs >= beatTimestamps.get(nextBeatIndex)) {
-            obstacles.add(new Obstacle(SPAWN_X));
+            obstacles.add(new Obstacle(SPAWN_X, randomType()));
             nextBeatIndex++;
             beatJustOccurred = true;
         }
@@ -39,6 +41,11 @@ public class ObstacleManager {
             if (obstacle.collidesWith(player)) return true;
         }
         return false;
+    }
+
+    private ObstacleType randomType() {
+        ObstacleType[] types = ObstacleType.values();
+        return types[random.nextInt(types.length)];
     }
 
     public List<Obstacle> getObstacles() { return obstacles; }
